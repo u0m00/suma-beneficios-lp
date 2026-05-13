@@ -11,39 +11,27 @@
     body{font-family:'Inter',sans-serif;background:#fff;color:#2E2F32;}
 
     /* NAV */
-    .nav{background:#0053e2;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+    .nav{background:#0053e2;padding:0 40px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.18);}
     .nav-brand{display:flex;align-items:center;gap:28px;}
-    .nav-logo{display:flex;align-items:center;gap:5px;text-decoration:none;}
+    .nav-logo{display:flex;align-items:center;gap:4px;text-decoration:none;}
     .nav-wm{color:#fff;font-weight:900;font-size:1.05rem;}
     .nav-ben{color:#fff;font-weight:400;font-style:italic;font-size:1.05rem;}
-    .nav-link{color:#fff;text-decoration:none;font-size:.9rem;display:flex;align-items:center;gap:5px;opacity:.9;}
-    .nav-link:hover{opacity:1;}
+    .nav-link{color:rgba(255,255,255,.9);text-decoration:none;font-size:.88rem;display:flex;align-items:center;gap:5px;}
+    .nav-link:hover{color:#fff;}
     .nav-account{display:flex;align-items:center;gap:6px;color:#fff;font-size:.82rem;line-height:1.2;}
     .nav-account strong{font-size:.92rem;display:block;}
-
-    /* SPARK (reusable) */
     .spark{display:inline-block;vertical-align:middle;}
 
-    /* HERO */
-    .hero{background:linear-gradient(120deg,#f5edf8 0%,#fce0ef 45%,#ffdde8 100%);min-height:360px;display:flex;align-items:center;position:relative;overflow:hidden;padding:44px 48px 0;}
-    .hero-left{flex:1;max-width:540px;z-index:2;padding-bottom:44px;}
-    .hero-logo-row{display:flex;align-items:center;gap:5px;margin-bottom:20px;}
-    .hero-wm{color:#0053e2;font-weight:900;font-size:1rem;}
-    .hero-ben{color:#0053e2;font-weight:400;font-style:italic;font-size:1rem;}
-    .hero-title{font-size:2.7rem;font-weight:900;color:#2E2F32;line-height:1.1;margin-bottom:14px;}
+    /* HERO — simple, no image */
+    .hero{background:linear-gradient(120deg,#f5edf8 0%,#fce0ef 50%,#ffdde8 100%);padding:52px 48px 44px;text-align:center;}
+    .hero-logo-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:20px;}
+    .h-wm{color:#0053e2;font-weight:900;font-size:1rem;}
+    .h-ben{color:#0053e2;font-weight:400;font-style:italic;font-size:1rem;}
+    .hero-title{font-size:2.6rem;font-weight:900;color:#2E2F32;line-height:1.12;margin-bottom:14px;}
     .hero-title span{color:#F81C80;}
-    .hero-sub{font-size:.95rem;color:#4a4a4a;line-height:1.55;margin-bottom:22px;max-width:420px;}
-    .trust-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}
-    .trust-badge{background:rgba(248,28,128,.1);border:1px solid rgba(248,28,128,.25);color:#c01060;border-radius:999px;padding:5px 12px;font-size:.75rem;font-weight:600;}
-    .btn-pink{background:#F81C80;color:#fff;border:none;border-radius:999px;padding:14px 34px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:background .18s,transform .15s,box-shadow .18s;}
+    .hero-sub{font-size:1rem;color:#555;line-height:1.55;margin:0 auto 28px;max-width:600px;}
+    .btn-pink{background:#F81C80;color:#fff;border:none;border-radius:999px;padding:14px 36px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:background .18s,transform .15s,box-shadow .18s;}
     .btn-pink:hover{background:#d91570;transform:translateY(-2px);box-shadow:0 8px 24px rgba(248,28,128,.4);}
-    .stats-row{display:flex;gap:20px;margin-top:28px;flex-wrap:wrap;}
-    .stat{background:rgba(248,28,128,.08);border:1px solid rgba(248,28,128,.2);border-radius:14px;padding:12px 18px;text-align:center;}
-    .stat-n{font-size:1.5rem;font-weight:900;color:#F81C80;line-height:1;}
-    .stat-l{font-size:.7rem;color:#666;margin-top:3px;}
-    .hero-right{flex:0 0 460px;display:flex;align-items:flex-end;justify-content:center;position:relative;}
-    .hero-circle{width:370px;height:370px;border-radius:50%;background:linear-gradient(135deg,#f9d0e4,#f5b8d0);position:absolute;right:-20px;bottom:-20px;}
-    .hero-gift{width:330px;position:relative;z-index:2;}
 
     /* PINK BAND */
     .pink-band{background:#F81C80;padding:20px 48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
@@ -54,37 +42,41 @@
     .av{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-7px;object-fit:cover;background:#ddd;}
     .av:first-child{margin-left:0;}
 
-    /* BRANDS TICKER */
-    .ticker-wrap{overflow:hidden;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;padding:13px 0;background:#fff;}
+    /* TICKER */
+    .ticker-wrap{overflow:hidden;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;padding:12px 0;background:#fff;}
     .ticker-track{display:flex;gap:44px;animation:ticker 26s linear infinite;white-space:nowrap;}
     .ticker-track:hover{animation-play-state:paused;}
     @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    .t-logo{height:20px;object-fit:contain;opacity:.65;}
-    .t-text{font-size:.82rem;font-weight:700;color:#888;white-space:nowrap;}
+    .t-logo{height:20px;object-fit:contain;opacity:.6;}
+    .t-text{font-size:.82rem;font-weight:700;color:#999;white-space:nowrap;}
 
-    /* SECTION WRAPPER */
-    .sec{padding:40px 48px;}
-    .sec-title{font-size:1.4rem;font-weight:800;color:#2E2F32;margin-bottom:6px;}
-    .sec-sub{font-size:.9rem;color:#777;margin-bottom:28px;}
+    /* SECTION */
+    .sec{padding:48px 48px 40px;}
+    .sec-tag{display:inline-block;background:rgba(248,28,128,.1);color:#c01060;border:1px solid rgba(248,28,128,.2);border-radius:999px;padding:4px 14px;font-size:.75rem;font-weight:700;margin-bottom:14px;letter-spacing:.4px;text-transform:uppercase;}
+    .sec-title{font-size:1.6rem;font-weight:900;color:#2E2F32;margin-bottom:8px;}
+    .sec-sub{font-size:.95rem;color:#666;line-height:1.6;max-width:680px;}
 
-    /* BENEFIT CARDS GRID (6 cards, 3 col) */
-    .benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-    .ben-card{background:#fff;border-radius:18px;border:1px solid #eee;padding:24px 20px;cursor:pointer;transition:transform .2s,box-shadow .2s;}
-    .ben-card:hover{transform:translateY(-5px);box-shadow:0 10px 32px rgba(248,28,128,.14);}
-    .ben-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:14px;}
-    .ben-title{font-weight:800;font-size:.95rem;margin-bottom:6px;}
-    .ben-desc{font-size:.8rem;color:#666;line-height:1.45;}
-    .ben-desc strong{color:#F81C80;}
+    /* WHAT IS — value banner */
+    .value-banner{background:linear-gradient(120deg,#f5edf8,#fce4f2);border-radius:20px;padding:36px 40px;margin-top:28px;margin-bottom:36px;display:flex;align-items:center;gap:32px;border:1px solid #f0d8ec;}
+    .value-icon{font-size:3rem;flex-shrink:0;}
+    .value-title{font-size:1.25rem;font-weight:800;color:#2E2F32;margin-bottom:8px;}
+    .value-copy{font-size:.9rem;color:#555;line-height:1.6;}
+    .value-copy strong{color:#F81C80;}
 
-    /* PILL CLOUD */
-    .pill-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
-    .cat-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #f0d0e0;border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:600;color:#c01060;transition:background .18s,transform .18s;}
-    .cat-pill:hover{background:#fff0f5;transform:scale(1.04);}
+    /* 4 BENEFIT CARDS */
+    .ben4-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    .b4-card{background:#fff;border-radius:16px;border:1px solid #eee;overflow:hidden;cursor:pointer;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;display:block;}
+    .b4-card:hover{transform:translateY(-5px);box-shadow:0 10px 32px rgba(248,28,128,.15);}
+    .b4-logo-row{padding:14px 14px 6px;display:flex;align-items:center;min-height:52px;}
+    .b4-logo{height:24px;object-fit:contain;max-width:100%;}
+    .b4-badge{display:inline-block;background:#F81C80;color:#fff;border-radius:999px;padding:4px 12px;font-size:.7rem;font-weight:700;margin:0 14px 8px;}
+    .b4-img{width:100%;height:140px;object-fit:cover;display:block;}
+    .b4-cap{padding:10px 14px 14px;font-size:.8rem;color:#2E2F32;font-weight:500;line-height:1.35;}
 
-    /* STEPS SECTION */
-    .steps-sec{padding:44px 48px;background:#fdf7fb;}
+    /* HOW TO REGISTER */
+    .steps-sec{padding:48px 48px 40px;background:#fdf7fb;}
     .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;}
-    .step-card{background:#fff;border-radius:18px;border:1.5px solid #eee;padding:24px 20px;text-align:center;transition:border-color .2s,box-shadow .2s;}
+    .step-card{background:#fff;border-radius:18px;border:1.5px solid #f0e0ec;padding:26px 20px;text-align:center;transition:border-color .2s,box-shadow .2s;}
     .step-card:hover{border-color:#F81C80;box-shadow:0 6px 24px rgba(248,28,128,.1);}
     .step-n{width:36px;height:36px;border-radius:50%;background:#F81C80;color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
     .step-mock{background:#f7f7f9;border-radius:10px;padding:14px 12px;margin-bottom:14px;border:1px solid #e8e8e8;}
@@ -93,49 +85,59 @@
     .mock-otp{display:flex;justify-content:center;gap:4px;margin:10px 0;}
     .otp-b{width:25px;height:28px;border:2px solid #ccc;border-radius:6px;}
     .otp-b.on{border-color:#0053e2;}
-    .step-lbl{font-size:.9rem;font-weight:700;margin-bottom:4px;}
-    .step-dsc{font-size:.78rem;color:#888;line-height:1.4;}
+    .step-lbl{font-size:.9rem;font-weight:800;margin-bottom:5px;}
+    .step-dsc{font-size:.78rem;color:#888;line-height:1.45;}
 
-    /* TESTIMONIALS */
-    .testi-sec{padding:40px 48px;background:#fff;}
-    .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;}
-    .testi-card{background:#fdf7fb;border-radius:16px;padding:22px;border:1px solid #f0e0ec;}
-    .stars{color:#F81C80;font-size:1rem;margin-bottom:10px;}
-    .testi-text{font-size:.82rem;color:#444;line-height:1.5;margin-bottom:12px;}
-    .testi-name{font-size:.8rem;font-weight:700;color:#2E2F32;}
+    /* VALUE PROPS STRIP */
+    .props-strip{display:flex;gap:12px;margin:28px 0;flex-wrap:wrap;}
+    .prop-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #f0d8ec;border-radius:12px;padding:10px 16px;font-size:.82rem;font-weight:600;color:#2E2F32;}
+    .prop-chip span{font-size:1.1rem;}
 
-    /* FINAL CTA BAND */
+    /* 100 BENEFICIOS BANNER */
+    .count-banner{background:linear-gradient(120deg,#0041b0,#0053e2);border-radius:20px;padding:28px 36px;display:flex;align-items:center;gap:24px;margin-bottom:28px;}
+    .count-num{font-size:3.5rem;font-weight:900;color:#FFC220;line-height:1;}
+    .count-label{font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:4px;}
+    .count-sub{font-size:.85rem;color:rgba(255,255,255,.8);}
+
+    /* CATEGORY MINI BANNERS */
+    .cat-title{font-size:1rem;font-weight:700;color:#2E2F32;margin-bottom:14px;}
+    .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .cat-card{border-radius:14px;padding:18px 16px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:transform .18s,box-shadow .18s;font-weight:700;font-size:.85rem;}
+    .cat-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12);}
+    .cat-icon{font-size:1.6rem;flex-shrink:0;}
+
+    /* FINAL CTA */
     .cta-band{background:linear-gradient(120deg,#f5edf8,#fce0ef,#ffdde8);padding:52px 48px;text-align:center;}
-    .cta-band h2{font-size:2.2rem;font-weight:900;color:#2E2F32;margin-bottom:10px;}
+    .cta-band h2{font-size:2rem;font-weight:900;color:#2E2F32;margin-bottom:10px;}
     .cta-band h2 span{color:#F81C80;}
-    .cta-band p{color:#555;font-size:.95rem;margin-bottom:30px;}
-    .cta-trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px;}
-    .cta-badge{background:rgba(248,28,128,.1);border:1px solid rgba(248,28,128,.2);color:#c01060;border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:600;}
+    .cta-band p{color:#666;font-size:.95rem;margin-bottom:28px;}
+    .cta-badges{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px;}
+    .cta-b{background:rgba(248,28,128,.1);border:1px solid rgba(248,28,128,.2);color:#c01060;border-radius:999px;padding:5px 13px;font-size:.76rem;font-weight:600;}
 
     /* FOOTER */
     footer{background:#f7f7f7;padding:22px 48px;border-top:1px solid #eee;}
     .foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-    .foot-links a{color:#888;text-decoration:none;font-size:.78rem;margin-left:14px;}
+    .foot-links a{color:#999;text-decoration:none;font-size:.78rem;margin-left:14px;}
     .foot-links a:hover{color:#F81C80;}
 
-    /* FADE IN */
-    .fi{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease;}
+    .fi{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
     .fi.in{opacity:1;transform:none;}
 
-    /* confetti shapes */
-    .cc{position:absolute;border-radius:2px;}
-
     @media(max-width:960px){
-      .hero{flex-direction:column;padding:32px 24px 0;}
-      .hero-right{display:none;}
-      .hero-title{font-size:2rem;}
-      .benefits-grid,.steps-grid,.testi-grid{grid-template-columns:1fr 1fr;}
-      .sec,.steps-sec,.testi-sec,.cta-band{padding:28px 24px;}
+      .hero{padding:36px 24px;}
+      .hero-title{font-size:1.9rem;}
+      .ben4-grid{grid-template-columns:1fr 1fr;}
+      .steps-grid{grid-template-columns:1fr;}
+      .cat-grid{grid-template-columns:1fr 1fr;}
+      .sec,.steps-sec,.cta-band{padding:32px 24px;}
       .pink-band{padding:16px 24px;}
       .nav{padding:0 16px;}
+      .value-banner{flex-direction:column;gap:16px;text-align:center;}
+      .count-banner{flex-direction:column;text-align:center;}
     }
-    @media(max-width:600px){
-      .benefits-grid,.steps-grid,.testi-grid{grid-template-columns:1fr;}
+    @media(max-width:560px){
+      .ben4-grid{grid-template-columns:1fr;}
+      .cat-grid{grid-template-columns:1fr;}
     }
   </style>
 </head>
@@ -146,7 +148,7 @@
   <div class="nav-brand">
     <a class="nav-logo" href="https://www.sumabeneficios.com.mx/home?theme=walmart">
       <span class="nav-wm">Walmart&nbsp;</span>
-      <svg class="spark" width="17" height="17" viewBox="0 0 60 60" fill="none">
+      <svg class="spark" width="16" height="16" viewBox="0 0 60 60" fill="none">
         <ellipse cx="30" cy="7"  rx="5.5" ry="5.5" fill="#FFC220"/>
         <ellipse cx="30" cy="53" rx="5.5" ry="5.5" fill="#FFC220"/>
         <ellipse cx="7"  cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
@@ -169,56 +171,25 @@
   </div>
 </nav>
 
-<!-- ════ HERO ════ -->
-<section class="hero">
-  <!-- confetti -->
-  <div class="cc" style="top:32px;right:210px;width:14px;height:5px;background:#5BC4F5;transform:rotate(-35deg);"></div>
-  <div class="cc" style="top:65px;right:360px;width:9px;height:9px;border-radius:50%;background:#F5A623;"></div>
-  <div class="cc" style="top:110px;right:185px;width:11px;height:5px;background:#7AC560;transform:rotate(22deg);"></div>
-  <div style="position:absolute;top:185px;right:430px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid #FF6B6B;"></div>
-  <div style="position:absolute;top:55px;right:510px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #5BC4F5;"></div>
-
-  <div class="hero-left fi">
-    <div class="hero-logo-row">
-      <span class="hero-wm">Walmart</span>
-      <svg class="spark" width="15" height="15" viewBox="0 0 60 60" fill="none">
-        <ellipse cx="30" cy="7"  rx="5.5" ry="5.5" fill="#FFC220"/>
-        <ellipse cx="30" cy="53" rx="5.5" ry="5.5" fill="#FFC220"/>
-        <ellipse cx="7"  cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
-        <ellipse cx="53" cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
-        <ellipse cx="13" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
-        <ellipse cx="47" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
-        <ellipse cx="47" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
-        <ellipse cx="13" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
-      </svg>
-      <span class="hero-ben">Beneficios</span>
-    </div>
-
-    <h1 class="hero-title">Accede a cientos de<br/><span>descuentos exclusivos</span><br/>solo por registrarte</h1>
-    <p class="hero-sub">Da tu número celular en caja cada que compres en Walmart y recibe beneficios increíbles en restaurantes, entretenimiento, salud, viajes y mucho más — <strong>todo con una cuenta gratuita.</strong></p>
-
-    <div class="trust-row">
-      <span class="trust-badge">✅ 100% gratis</span>
-      <span class="trust-badge">🔒 Registro seguro</span>
-      <span class="trust-badge">⚡ Listo en 2 minutos</span>
-    </div>
-
-    <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink">Regístrate</a>
-
-    <div class="stats-row">
-      <div class="stat"><div class="stat-n">+500</div><div class="stat-l">Marcas con descuento</div></div>
-      <div class="stat"><div class="stat-n">80%</div><div class="stat-l">Descuento máximo</div></div>
-      <div class="stat"><div class="stat-n">$0</div><div class="stat-l">Costo de membresía</div></div>
-      <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Acceso a beneficios</div></div>
-    </div>
+<!-- ════ HERO (sin imagen) ════ -->
+<section class="hero fi">
+  <div class="hero-logo-row">
+    <span class="h-wm">Walmart</span>
+    <svg class="spark" width="14" height="14" viewBox="0 0 60 60" fill="none">
+      <ellipse cx="30" cy="7"  rx="5.5" ry="5.5" fill="#FFC220"/>
+      <ellipse cx="30" cy="53" rx="5.5" ry="5.5" fill="#FFC220"/>
+      <ellipse cx="7"  cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
+      <ellipse cx="53" cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
+      <ellipse cx="13" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
+      <ellipse cx="47" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
+      <ellipse cx="47" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
+      <ellipse cx="13" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
+    </svg>
+    <span class="h-ben">Beneficios</span>
   </div>
-
-  <div class="hero-right">
-    <div class="hero-circle"></div>
-    <img class="hero-gift"
-      src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt7907586e1474b5e4/68e69c32e1cc9f2eb7bff9e9/or-hero-banner--image-desktop.png"
-      alt="Beneficios Walmart" onerror="this.style.display='none'"/>
-  </div>
+  <h1 class="hero-title">Compra, ahorra y<br/><span>gana beneficios reales</span></h1>
+  <p class="hero-sub">Da tu número en caja cada que compres en Walmart y accede a cientos de descuentos exclusivos en restaurantes, entretenimiento, salud, viajes y más — <strong>completamente gratis.</strong></p>
+  <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink">Regístrate gratis</a>
 </section>
 
 <!-- ════ PINK BAND ════ -->
@@ -235,99 +206,101 @@
   </div>
 </div>
 
-<!-- ════ BRANDS TICKER ════ -->
+<!-- ════ TICKER ════ -->
 <div class="ticker-wrap">
   <div class="ticker-track">
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blteb616c4edfd3d2b9/698e1ff2f22c5f4dc6c79e48/Chilim_Balam_Logos_card_Desktop.svg" alt="ChilimBalam"/>
-    <span class="t-text">Starbucks</span>
-    <span class="t-text">Smart Fit</span>
-    <span class="t-text">Apple TV</span>
+    <span class="t-text">Starbucks</span><span class="t-text">Smart Fit</span><span class="t-text">Apple TV</span>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt76c859d15644b198/69d3f0fc26c45cb593da874a/BN_WOW_Logos_Universal_Logos_card_Desktop.svg" alt="Universal+"/>
     <span class="t-text">McDonald's</span>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltae30e16506972778/69eb872c71dacdeb0ae9c299/KFC_WOW_Logos_KFC_Logos_card_Desktop.svg" alt="KFC"/>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt05caa296cdf78c9e/69fb6dd18778104805a3e607/Hooters_Logos_card_Desktop.svg" alt="Hooters"/>
-    <span class="t-text">Domino's</span>
-    <span class="t-text">Cinépolis</span>
+    <span class="t-text">Domino's</span><span class="t-text">Cinépolis</span>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt9ca56a775bdb8f61/6939f1f87f53bd4cacaa1199/Dairy_Queen_Logos_card_Desktop.svg" alt="Dairy Queen"/>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltfe099ab7ef0296fd/6944872d9dd7d11b2d53e89c/McDonald_s_Logos_card_Desktop.svg" alt="McDonalds"/>
-    <!-- duplicate for loop -->
+    <!-- duplicate -->
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blteb616c4edfd3d2b9/698e1ff2f22c5f4dc6c79e48/Chilim_Balam_Logos_card_Desktop.svg" alt="ChilimBalam"/>
-    <span class="t-text">Starbucks</span>
-    <span class="t-text">Smart Fit</span>
-    <span class="t-text">Apple TV</span>
+    <span class="t-text">Starbucks</span><span class="t-text">Smart Fit</span><span class="t-text">Apple TV</span>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt76c859d15644b198/69d3f0fc26c45cb593da874a/BN_WOW_Logos_Universal_Logos_card_Desktop.svg" alt="Universal+"/>
     <span class="t-text">McDonald's</span>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltae30e16506972778/69eb872c71dacdeb0ae9c299/KFC_WOW_Logos_KFC_Logos_card_Desktop.svg" alt="KFC"/>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt05caa296cdf78c9e/69fb6dd18778104805a3e607/Hooters_Logos_card_Desktop.svg" alt="Hooters"/>
-    <span class="t-text">Domino's</span>
-    <span class="t-text">Cinépolis</span>
+    <span class="t-text">Domino's</span><span class="t-text">Cinépolis</span>
     <img class="t-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt9ca56a775bdb8f61/6939f1f87f53bd4cacaa1199/Dairy_Queen_Logos_card_Desktop.svg" alt="Dairy Queen"/>
   </div>
 </div>
 
-<!-- ════ ¿POR QUÉ REGISTRARTE? ════ -->
+<!-- ════ SECCIÓN 1: ¿QUÉ ES WALMART BENEFICIOS? ════ -->
 <section class="sec fi">
-  <p class="sec-title">Una cuenta, infinitos ahorros</p>
-  <p class="sec-sub">Con Walmart Beneficios tienes acceso a descuentos en las categorías que más usas cada día.</p>
-  <div class="benefits-grid">
+  <span class="sec-tag">¿Qué es Walmart Beneficios?</span>
+  <h2 class="sec-title">Convierte tus compras diarias en recompensas para tu vida</h2>
+  <p class="sec-sub">Sin pagar nada extra. Con solo dar tu número de celular en caja cada que compras en Walmart, ya comienzas a ganar beneficios increíbles.</p>
 
-    <div class="ben-card">
-      <div class="ben-icon" style="background:#fff3e0;">🍔</div>
-      <p class="ben-title">Restaurantes</p>
-      <p class="ben-desc">Hasta <strong>50% de descuento</strong> en Hooters, KFC, Domino's, Chilim Balam y cientos de opciones más.</p>
+  <div class="value-banner">
+    <div class="value-icon">🎁</div>
+    <div>
+      <p class="value-title">¿Por qué debo registrarme?</p>
+      <p class="value-copy">Cada compra que haces en Walmart te acerca a <strong>descuentos reales</strong> en las cosas que ya consumes: música, cine, streaming, comida y más. Registrarte desbloquea todos los beneficios que ya has acumulado — y es <strong>completamente gratis, rápido y seguro.</strong></p>
     </div>
-
-    <div class="ben-card">
-      <div class="ben-icon" style="background:#fce8f3;">🎬</div>
-      <p class="ben-title">Entretenimiento</p>
-      <p class="ben-desc">Boletos de cine en Cinépolis con <strong>35% de descuento</strong>, streaming gratis con Universal+ y Apple TV.</p>
-    </div>
-
-    <div class="ben-card">
-      <div class="ben-icon" style="background:#e8f4fd;">❤️‍🩹</div>
-      <p class="ben-title">Salud y Bienestar</p>
-      <p class="ben-desc"><strong>Consultas médicas sin costo</strong>, farmacias, laboratorios y ópticas con precios preferenciales.</p>
-    </div>
-
-    <div class="ben-card">
-      <div class="ben-icon" style="background:#e8f5e9;">✈️</div>
-      <p class="ben-title">Viajes y Hospedaje</p>
-      <p class="ben-desc">Hoteles, vuelos y paquetes con Price Travel con <strong>hasta 40% off</strong> solo para miembros.</p>
-    </div>
-
-    <div class="ben-card">
-      <div class="ben-icon" style="background:#f3e8fb;">💅</div>
-      <p class="ben-title">Belleza y Moda</p>
-      <p class="ben-desc">Tanya Moss, spas y peluquerías con <strong>descuentos exclusivos</strong> que no encontrarás en otro lado.</p>
-    </div>
-
-    <div class="ben-card">
-      <div class="ben-icon" style="background:#fff8e1;">🏋️</div>
-      <p class="ben-title">Deporte y Más</p>
-      <p class="ben-desc">Smart Fit, Spotify Premium <strong>hasta 4 meses gratis</strong>, Sam's Club y muchas marcas más.</p>
-    </div>
-
   </div>
 
-  <div class="pill-cloud">
-    <span class="cat-pill">🏥 Seguros</span>
-    <span class="cat-pill">🌮 Comida rápida</span>
-    <span class="cat-pill">🚗 Autoservicio</span>
-    <span class="cat-pill">🎮 Streaming</span>
-    <span class="cat-pill">💊 Farmacias</span>
-    <span class="cat-pill">🎓 Cursos</span>
-    <span class="cat-pill">☕ Café</span>
-    <span class="cat-pill">🎵 Música</span>
-    <span class="cat-pill">📱 Telefonía</span>
+  <!-- 4 beneficios principales -->
+  <p style="font-size:1rem;font-weight:700;color:#2E2F32;margin-bottom:14px;">Algunos de los beneficios que te esperan:</p>
+  <div class="ben4-grid">
+
+    <a class="b4-card" href="https://www.sumabeneficios.com.mx/beneficio/spotify-4-meses-gratis" target="_blank" rel="noopener">
+      <div class="b4-logo-row">
+        <img class="b4-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt33ddb4e916136a45/69610d1c1913a951493963b9/Spotify_Premium_Logos_card_Desktop.svg" alt="Spotify Premium"/>
+      </div>
+      <span class="b4-badge">Hasta 4 meses gratis</span>
+      <img class="b4-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltb5e019abd850f86b/6964e733bf93f06f54b6aedf/spotify-detail-desktop.png" alt="Spotify" onerror="this.style.background='#1ed760';this.style.minHeight='140px'"/>
+      <p class="b4-cap">de Spotify Premium sin costo.<br/>Más de 100M de canciones sin anuncios.</p>
+    </a>
+
+    <a class="b4-card" href="https://www.sumabeneficios.com.mx/beneficio/apple-tv-por-3-meses" target="_blank" rel="noopener">
+      <div class="b4-logo-row">
+        <img class="b4-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt009e8b4cee207df7/69bd6ccf54863b4c0d92e75f/Apple_TV_Logos_card_Desktop.svg" alt="Apple TV+"/>
+      </div>
+      <span class="b4-badge">3 meses gratis</span>
+      <img class="b4-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt4118ce02f998e8cf/69d57d1a7c42ea0487b33be3/Apple_TV_3m_FEATURED_Desktop.png" alt="Apple TV" onerror="this.style.background='#1a1a1a';this.style.minHeight='140px'"/>
+      <p class="b4-cap">de Apple TV+. Series y películas originales, estrenos cada semana.</p>
+    </a>
+
+    <a class="b4-card" href="https://www.sumabeneficios.com.mx/beneficio/cinepolis-35-de-descuento-compra-boletos" target="_blank" rel="noopener">
+      <div class="b4-logo-row">
+        <img class="b4-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blte154960f363f68b3/68ee76623b4f9b845a74a5b4/cinepolis-logo-featured-desktop.svg" alt="Cinépolis"/>
+      </div>
+      <span class="b4-badge">35% de descuento</span>
+      <img class="b4-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt782c5d693331ff8d/698f62bf95145f4e70f9ae45/Cinepolis_Combo_FEATURED_Desktop.png" alt="Cinépolis" onerror="this.style.background='#1a1660';this.style.minHeight='140px'"/>
+      <p class="b4-cap">en la compra de tus boletos. Disfruta los mejores estrenos.</p>
+    </a>
+
+    <a class="b4-card" href="https://www.sumabeneficios.com.mx/beneficio/universal-1-mes-gratis-de-universal-plus" target="_blank" rel="noopener">
+      <div class="b4-logo-row">
+        <img class="b4-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt76c859d15644b198/69d3f0fc26c45cb593da874a/BN_WOW_Logos_Universal_Logos_card_Desktop.svg" alt="Universal+"/>
+      </div>
+      <span class="b4-badge">1 mes gratis</span>
+      <img class="b4-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt7d6c80c7c2ac4099/69d3f9d04860f7f8421f26cd/Universal_1mes_FEATURED_Desktop.png" alt="Universal+" onerror="this.style.background='#222';this.style.minHeight='140px'"/>
+      <p class="b4-cap">de UNIVERSAL+. Series, películas y reality shows exclusivos.</p>
+    </a>
+
   </div>
 </section>
 
-<!-- ════ 3 PASOS DEL REGISTRO ════ -->
+<!-- ════ SECCIÓN 2: ¿CÓMO ME REGISTRO? ════ -->
 <section class="steps-sec fi">
-  <p class="sec-title">Así de fácil es registrarte — 3 pasos 🚀</p>
-  <p class="sec-sub">Esto es exactamente lo que vas a ver al presionar "Regístrate". ¡Menos de 2 minutos!</p>
-  <div class="steps-grid">
+  <span class="sec-tag">¿Cómo me registro?</span>
+  <h2 class="sec-title">Es gratis, sencillo y rápido 🚀</h2>
+  <p class="sec-sub" style="color:#666;">En menos de 2 minutos tendrás tu cuenta creada y acceso inmediato a todos los beneficios que ya acumulaste por dar tu número en caja.</p>
 
+  <div class="props-strip">
+    <div class="prop-chip"><span>⚡</span> Menos de 2 minutos</div>
+    <div class="prop-chip"><span>🎁</span> Acceso inmediato a beneficios acumulados</div>
+    <div class="prop-chip"><span>🔒</span> 100% seguro</div>
+    <div class="prop-chip"><span>$0</span> Completamente gratis</div>
+  </div>
+
+  <div class="steps-grid">
     <div class="step-card">
       <div class="step-n">1</div>
       <div class="step-mock">
@@ -340,12 +313,11 @@
           </svg>
         </div>
         <p style="font-size:.68rem;font-weight:700;text-align:center;margin-bottom:6px;">Inicia sesión o crea una cuenta</p>
-        <p style="font-size:.63rem;text-align:center;color:#aaa;margin-bottom:8px;">Para disfrutar de todos los beneficios</p>
-        <div class="mock-f"></div>
-        <div class="mock-b"></div>
+        <p style="font-size:.63rem;text-align:center;color:#bbb;margin-bottom:8px;">Para disfrutar de todos los beneficios</p>
+        <div class="mock-f"></div><div class="mock-b"></div>
       </div>
       <p class="step-lbl">Ingresa tu teléfono o email</p>
-      <p class="step-dsc">Escribe tu número celular o correo para comenzar.</p>
+      <p class="step-dsc">Escribe tu número celular o correo electrónico para comenzar.</p>
     </div>
 
     <div class="step-card">
@@ -386,45 +358,59 @@
         <div class="mock-b"></div>
       </div>
       <p class="step-lbl">Confirma tu número</p>
-      <p class="step-dsc">Código de 6 dígitos por SMS. ¡Y ya estás dentro!</p>
+      <p class="step-dsc">Código de 6 dígitos por SMS. ¡Y listo, ya tienes acceso!</p>
     </div>
-
   </div>
+
+  <!-- 100 beneficios counter + categories -->
+  <div class="count-banner" style="margin-top:36px;">
+    <div class="count-num">+100</div>
+    <div>
+      <p class="count-label">beneficios disponibles para ti</p>
+      <p class="count-sub">En restaurantes, entretenimiento, salud, viajes, educación y más. Explora todas las categorías:</p>
+    </div>
+  </div>
+
+  <p class="cat-title">Explora por categoría</p>
+  <div class="cat-grid">
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/catalogo?categories=SHOP" target="_blank" rel="noopener" style="background:#CCE6FF;color:#0041b0;">
+      <span class="cat-icon">🛒</span><span>Compras y entretenimiento</span>
+    </a>
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/catalogo?categories=FOOD" target="_blank" rel="noopener" style="background:#FFD8B7;color:#8a3a00;">
+      <span class="cat-icon">🍔</span><span>Para saciar tu antojo</span>
+    </a>
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/catalogo?categories=FUN" target="_blank" rel="noopener" style="background:#FFEAB2;color:#7a5200;">
+      <span class="cat-icon">👨‍👩‍👧</span><span>Plan con familia o amigos</span>
+    </a>
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/catalogo?categories=HEALTH" target="_blank" rel="noopener" style="background:#CBEBBC;color:#2a5c00;">
+      <span class="cat-icon">💪</span><span>Bienestar y cuidado personal</span>
+    </a>
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/catalogo?categories=SERVICES" target="_blank" rel="noopener" style="background:#E0CFEB;color:#4a1a7a;">
+      <span class="cat-icon">🔧</span><span>Servicios</span>
+    </a>
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/catalogo?categories=LEARN" target="_blank" rel="noopener" style="background:#FFCCE3;color:#8a0040;">
+      <span class="cat-icon">📚</span><span>Aprendizaje y educación</span>
+    </a>
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/catalogo?categories=TRAVEL" target="_blank" rel="noopener" style="background:#8BD3FF;color:#003d6b;">
+      <span class="cat-icon">✈️</span><span>Viajes y transporte</span>
+    </a>
+    <a class="cat-card" href="https://www.sumabeneficios.com.mx/login?theme=walmart" style="background:#F81C80;color:#fff;">
+      <span class="cat-icon">🎁</span><span>Ver todos los beneficios</span>
+    </a>
+  </div>
+
   <div style="text-align:center;margin-top:32px;">
-    <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink" style="font-size:1.05rem;padding:15px 42px;">
+    <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink" style="font-size:1.05rem;padding:15px 44px;">
       Crear mi cuenta gratis ✨
     </a>
-    <p style="font-size:.78rem;color:#aaa;margin-top:10px;">Sin costo · Datos seguros · Acceso inmediato</p>
-  </div>
-</section>
-
-<!-- ════ TESTIMONIOS ════ -->
-<section class="testi-sec fi">
-  <p class="sec-title">Lo que dicen quienes ya ahorran</p>
-  <p class="sec-sub">Más de 90 millones de personas ya disfrutan sus beneficios. ¿Y tú qué esperas?</p>
-  <div class="testi-grid">
-    <div class="testi-card">
-      <div class="stars">★★★★★</div>
-      <p class="testi-text">"Me ahorro en promedio $500 al mes solo en restaurantes. El registro fue súper rápido, menos de 2 minutos."</p>
-      <p class="testi-name">— María G., CDMX</p>
-    </div>
-    <div class="testi-card">
-      <div class="stars">★★★★★</div>
-      <p class="testi-text">"Los descuentos de Cinépolis son increíbles. Vale muchísimo la pena y es completamente gratis."</p>
-      <p class="testi-name">— Carlos R., Monterrey</p>
-    </div>
-    <div class="testi-card">
-      <div class="stars">★★★★★</div>
-      <p class="testi-text">"Encontré descuentos en el gimnasio y en mi farmacia. ¡Nunca pensé que sería tan sencillo registrarme!"</p>
-      <p class="testi-name">— Ana L., Guadalajara</p>
-    </div>
+    <p style="font-size:.76rem;color:#bbb;margin-top:10px;">Sin costo · Datos 100% seguros · Acceso inmediato a tus beneficios acumulados</p>
   </div>
 </section>
 
 <!-- ════ FINAL CTA ════ -->
 <section class="cta-band fi">
-  <div style="display:flex;justify-content:center;margin-bottom:16px;">
-    <svg width="52" height="52" viewBox="0 0 60 60" fill="none">
+  <div style="display:flex;justify-content:center;margin-bottom:14px;">
+    <svg width="48" height="48" viewBox="0 0 60 60" fill="none">
       <ellipse cx="30" cy="7"  rx="6" ry="6" fill="#FFC220"/><ellipse cx="30" cy="53" rx="6" ry="6" fill="#FFC220"/>
       <ellipse cx="7"  cy="30" rx="6" ry="6" fill="#FFC220"/><ellipse cx="53" cy="30" rx="6" ry="6" fill="#FFC220"/>
       <ellipse cx="13" cy="13" rx="6" ry="6" fill="#FFC220"/><ellipse cx="47" cy="47" rx="6" ry="6" fill="#FFC220"/>
@@ -432,14 +418,15 @@
     </svg>
   </div>
   <h2>¿Listo para empezar a <span>ahorrar</span>?</h2>
-  <p>Únete gratis y accede a cientos de descuentos exclusivos en tu ciudad. El registro toma menos de 2 minutos.</p>
-  <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink" style="font-size:1.1rem;padding:17px 48px;">
-    🎉 Crear mi cuenta ahora — Es gratis
+  <p>Únete gratis hoy. En menos de 2 minutos tendrás acceso a todos tus beneficios.</p>
+  <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink" style="font-size:1.1rem;padding:16px 48px;">
+    🎉 Regístrate gratis
   </a>
-  <div class="cta-trust">
-    <span class="cta-badge">🔒 Datos 100% seguros</span>
-    <span class="cta-badge">✅ Sin costo oculto</span>
-    <span class="cta-badge">⚡ Acceso inmediato</span>
+  <div class="cta-badges">
+    <span class="cta-b">🔒 Datos seguros</span>
+    <span class="cta-b">✅ Sin costo oculto</span>
+    <span class="cta-b">⚡ Acceso inmediato</span>
+    <span class="cta-b">🎁 +100 beneficios</span>
   </div>
 </section>
 
@@ -455,7 +442,7 @@
       </svg>
       <span style="font-size:.82rem;font-weight:700;">Walmart Beneficios</span>
     </div>
-    <p style="font-size:.75rem;color:#aaa;">© 2025 Walmart de México y Centroamérica. Todos los derechos reservados.</p>
+    <p style="font-size:.75rem;color:#bbb;">© 2025 Walmart de México y Centroamérica. Todos los derechos reservados.</p>
     <div class="foot-links">
       <a href="https://www.sumabeneficios.com.mx/home?theme=walmart">Aviso de Privacidad</a>
       <a href="https://www.sumabeneficios.com.mx/home?theme=walmart">Términos y Condiciones</a>
@@ -467,14 +454,14 @@
   const io = new IntersectionObserver(entries => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('in'), i * 70);
+        setTimeout(() => e.target.classList.add('in'), i * 60);
         io.unobserve(e.target);
       }
     });
-  }, {threshold: 0.08});
+  }, {threshold: 0.06});
   document.querySelectorAll('.fi').forEach(el => io.observe(el));
   window.addEventListener('load', () => {
-    document.querySelector('.hero-left')?.classList.add('in');
+    document.querySelector('.hero')?.classList.add('in');
   });
 </script>
 </body>
