@@ -1,605 +1,641 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="scroll-behavior:smooth;">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suma Beneficios — Regístrate y ahorra más</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bogle:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Walmart Beneficios — Regístrate y empieza a ahorrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
   <style>
-    :root {
-      --blue:   #0053e2;
-      --blue-d: #0041b0;
-      --spark:  #ffc220;
-      --spark-d:#e6a800;
-      --gray-10:#f2f2f2;
-      --gray-50:#c7c7c7;
-      --gray-160:#1a1a1a;
-    }
-    * { box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; margin: 0; background: #fff; color: var(--gray-160); }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Inter',sans-serif;background:#fff;color:#2E2F32;}
+
+    /* ── NAV ── */
+    .nav{background:#0053e2;padding:0 32px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+    .nav-logo{display:flex;align-items:center;gap:6px;text-decoration:none;}
+    .nav-logo-text{color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:-.3px;}
+    .nav-logo-text span{font-weight:400;font-style:italic;}
+    .nav-link{color:#fff;text-decoration:none;font-size:.9rem;display:flex;align-items:center;gap:6px;opacity:.9;}
+    .nav-link:hover{opacity:1;}
+    .nav-right{display:flex;align-items:center;gap:6px;color:#fff;font-size:.85rem;cursor:pointer;}
+    .nav-right strong{font-size:.95rem;}
+
+    /* ── SPARK SVG reusable ── */
+    .spark{display:inline-block;vertical-align:middle;}
 
     /* ── HERO ── */
-    .hero {
-      background: linear-gradient(135deg, #0041b0 0%, #0053e2 50%, #1a6fff 100%);
-      position: relative; overflow: hidden;
+    .hero{
+      background:linear-gradient(120deg,#f5edf8 0%,#fce0ef 40%,#ffdde8 100%);
+      min-height:340px;display:flex;align-items:center;
+      position:relative;overflow:hidden;
+      padding:40px 48px 0 48px;
     }
-    .hero::before {
-      content: '';
-      position: absolute; top: -120px; right: -120px;
-      width: 500px; height: 500px;
-      background: rgba(255,194,32,.18);
-      border-radius: 50%;
+    .hero-left{flex:1;max-width:520px;z-index:2;padding-bottom:40px;}
+    .hero-logo{display:flex;align-items:center;gap:5px;margin-bottom:18px;}
+    .hero-logo-wm{color:#0053e2;font-weight:900;font-size:1.05rem;}
+    .hero-logo-ben{color:#0053e2;font-weight:400;font-style:italic;font-size:1.05rem;}
+    .hero-title{font-size:2.6rem;font-weight:900;color:#2E2F32;line-height:1.1;margin-bottom:12px;}
+    .hero-sub{font-size:.95rem;color:#4a4a4a;line-height:1.5;margin-bottom:28px;max-width:380px;}
+    .btn-pink{
+      background:#F81C80;color:#fff;border:none;border-radius:999px;
+      padding:13px 32px;font-size:1rem;font-weight:700;cursor:pointer;
+      text-decoration:none;display:inline-block;
+      transition:background .18s,transform .15s;
     }
-    .hero::after {
-      content: '';
-      position: absolute; bottom: -80px; left: -80px;
-      width: 350px; height: 350px;
-      background: rgba(255,255,255,.07);
-      border-radius: 50%;
-    }
-
-    /* ── SPARK STAR ── */
-    .spark-star { display:inline-block; }
-
-    /* ── STAT CARD ── */
-    .stat-card {
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.2);
-      backdrop-filter: blur(8px);
-      border-radius: 16px; padding: 20px 28px;
-      text-align:center; color:#fff;
-    }
-    .stat-num { font-size:2.2rem; font-weight:800; color: var(--spark); line-height:1; }
-    .stat-label { font-size:.85rem; opacity:.85; margin-top:4px; }
-
-    /* ── BENEFIT CARD ── */
-    .benefit-card {
-      background:#fff;
-      border-radius:20px;
-      box-shadow: 0 4px 24px rgba(0,83,226,.10);
-      padding: 28px 24px;
-      transition: transform .25s, box-shadow .25s;
-      border: 1px solid #f0f0f0;
-    }
-    .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,83,226,.18); }
-    .benefit-icon {
-      width:60px; height:60px; border-radius:50%;
-      display:flex; align-items:center; justify-content:center;
-      font-size:1.7rem; margin-bottom:14px;
-    }
-
-    /* ── STEP CARD ── */
-    .step-card {
-      background:#fff;
-      border-radius:20px;
-      border: 2px solid #e8eef8;
-      padding: 28px 20px;
-      text-align:center;
+    .btn-pink:hover{background:#d91570;transform:translateY(-2px);}
+    .hero-right{
+      flex:0 0 480px;display:flex;align-items:flex-end;justify-content:center;
       position:relative;
-      transition: border-color .25s, box-shadow .25s;
     }
-    .step-card:hover { border-color: var(--blue); box-shadow: 0 8px 30px rgba(0,83,226,.12); }
-    .step-num {
-      width:40px; height:40px; border-radius:50%;
-      background: var(--blue); color:#fff;
-      font-weight:800; font-size:1rem;
-      display:flex; align-items:center; justify-content:center;
-      margin: 0 auto 16px;
+    .hero-circle{
+      width:380px;height:380px;border-radius:50%;
+      background:linear-gradient(135deg,#f9d0e4 0%,#f5c0d8 100%);
+      position:absolute;right:-30px;bottom:-30px;
     }
-    .step-screen {
-      background: var(--gray-10);
-      border-radius: 12px;
-      padding: 16px 14px;
-      margin-bottom:14px;
-      border: 1px solid #e0e0e0;
-      font-size:.8rem;
-      color:#555;
-    }
-    .step-field {
-      background:#fff; border:1px solid #ccc; border-radius:6px;
-      height:28px; margin:5px 0; width:100%;
-    }
+    .hero-gift{width:340px;position:relative;z-index:2;margin-bottom:-4px;}
+    /* confetti dots */
+    .confetti-dot{position:absolute;border-radius:50%;}
 
-    /* ── CTA BTN ── */
-    .btn-primary {
-      background: var(--spark);
-      color: #1a1a1a;
-      font-weight:700; font-size:1.05rem;
-      border:none; border-radius:999px;
-      padding: 16px 40px;
-      cursor:pointer;
-      transition: background .2s, transform .15s, box-shadow .2s;
-      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    /* ── PINK BAND ── */
+    .pink-band{background:#F81C80;padding:22px 48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+    .pink-band-title{color:#fff;font-weight:700;font-size:1rem;}
+    .pink-pill{
+      background:#fff;border-radius:999px;padding:8px 18px;
+      display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:#2E2F32;
     }
-    .btn-primary:hover { background: var(--spark-d); transform:translateY(-2px); box-shadow: 0 8px 24px rgba(255,194,32,.45); }
-    .btn-primary:active { transform:translateY(0); }
+    .pink-pill .count{color:#F81C80;font-weight:800;}
+    .avatars{display:flex;}
+    .avatar{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;object-fit:cover;background:#ddd;}
+    .avatar:first-child{margin-left:0;}
 
-    .btn-secondary {
-      background: transparent;
-      color: #fff;
-      font-weight:600; font-size:.95rem;
-      border: 2px solid rgba(255,255,255,.5);
-      border-radius:999px;
-      padding: 14px 32px;
-      cursor:pointer;
-      transition: border-color .2s, background .2s;
-      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    /* ── SECTION TITLE ── */
+    .sec-title{font-size:1.3rem;font-weight:700;color:#2E2F32;margin-bottom:20px;}
+
+    /* ── BRANDS TICKER ── */
+    .ticker-wrap{background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;overflow:hidden;padding:14px 0;}
+    .ticker-track{display:flex;gap:40px;animation:ticker 28s linear infinite;white-space:nowrap;}
+    .ticker-track:hover{animation-play-state:paused;}
+    @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .ticker-logo{height:22px;object-fit:contain;filter:grayscale(.2);opacity:.75;}
+    .ticker-text{font-size:.85rem;font-weight:600;color:#555;white-space:nowrap;}
+
+    /* ── CARDS SECTION ── */
+    .section{padding:32px 48px;}
+    .cards-row{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+    .cards-row::-webkit-scrollbar{display:none;}
+    .benefit-card{
+      flex:0 0 220px;background:#fff;border-radius:16px;
+      border:1px solid #eeeeee;overflow:hidden;cursor:pointer;
+      transition:box-shadow .2s,transform .2s;
     }
-    .btn-secondary:hover { border-color:#fff; background:rgba(255,255,255,.12); }
-
-    /* ── WAVE ── */
-    .wave { line-height:0; }
-
-    /* ── FADE IN ANIMATION ── */
-    .fade-in { opacity:0; transform:translateY(28px); transition: opacity .6s ease, transform .6s ease; }
-    .fade-in.visible { opacity:1; transform:translateY(0); }
-
-    /* ── OTP BOXES ── */
-    .otp-box {
-      width:32px; height:36px; border:2px solid #ccc; border-radius:8px;
-      display:inline-block;
+    .benefit-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.1);transform:translateY(-3px);}
+    .card-logo-area{padding:14px 14px 8px;display:flex;align-items:center;}
+    .card-logo{height:22px;object-fit:contain;}
+    .card-badge{
+      display:inline-block;background:#F81C80;color:#fff;
+      border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:700;
+      margin:0 14px 6px;
     }
-    .otp-box.active { border-color: var(--blue); }
+    .card-img{width:100%;height:130px;object-fit:cover;}
+    .card-caption{padding:8px 14px 14px;font-size:.8rem;color:#2E2F32;font-weight:500;line-height:1.3;}
 
-    /* ── TRUST BADGE ── */
-    .trust-badge {
-      display:inline-flex; align-items:center; gap:6px;
-      background: rgba(255,255,255,.15);
-      border-radius:999px; padding:6px 14px;
-      font-size:.8rem; color:#fff; font-weight:500;
+    /* ── EXCLUSIVOS CARDS ── */
+    .excl-cards{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+    .excl-cards::-webkit-scrollbar{display:none;}
+    .excl-card{
+      flex:0 0 280px;border-radius:16px;padding:24px;cursor:pointer;
+      transition:transform .2s,box-shadow .2s;min-height:140px;
+    }
+    .excl-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.15);}
+    .excl-logo{height:36px;object-fit:contain;margin-bottom:14px;}
+    .excl-text{font-size:.85rem;font-weight:500;line-height:1.4;}
+    .excl-badge{
+      display:inline-block;border-radius:6px;padding:2px 8px;
+      font-size:.75rem;font-weight:700;margin-top:4px;
     }
 
-    /* ── CATEGORY PILL ── */
-    .cat-pill {
-      display:inline-flex; align-items:center; gap:8px;
-      background:#fff;
-      border: 1px solid #e0eaff;
-      border-radius:999px;
-      padding:10px 18px;
-      font-size:.85rem; font-weight:600; color: var(--blue);
-      box-shadow: 0 2px 8px rgba(0,83,226,.07);
-      transition: background .2s, transform .2s;
+    /* ── CATEGORIES TABS ── */
+    .tabs{display:flex;gap:0;border-bottom:2px solid #eee;margin-bottom:24px;overflow-x:auto;scrollbar-width:none;}
+    .tabs::-webkit-scrollbar{display:none;}
+    .tab{
+      padding:10px 18px;font-size:.85rem;font-weight:600;color:#666;
+      border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;
+      white-space:nowrap;transition:color .2s;
     }
-    .cat-pill:hover { background:#eef3ff; transform:scale(1.04); }
+    .tab.active{color:#0053e2;border-bottom-color:#0053e2;}
+    .tab:hover:not(.active){color:#333;}
 
-    /* scrollbar hidden for step preview */
-    .no-scroll { overflow:hidden; }
+    /* ── REGISTRO STEPS ── */
+    .steps-section{padding:40px 48px;background:#f9f9fb;}
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;}
+    .step-card{
+      background:#fff;border-radius:16px;border:1.5px solid #eee;
+      padding:24px 20px;text-align:center;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .step-card:hover{border-color:#0053e2;box-shadow:0 6px 20px rgba(0,83,226,.1);}
+    .step-num{
+      width:36px;height:36px;border-radius:50%;background:#0053e2;color:#fff;
+      font-weight:800;font-size:.95rem;display:flex;align-items:center;
+      justify-content:center;margin:0 auto 16px;
+    }
+    .step-mock{
+      background:#f5f5f7;border-radius:10px;padding:14px 12px;
+      margin-bottom:14px;border:1px solid #e5e5e5;
+    }
+    .mock-field{background:#fff;border:1px solid #ccc;border-radius:6px;height:26px;margin:6px 0;width:100%;}
+    .mock-btn{background:#0053e2;border-radius:999px;height:28px;margin-top:8px;width:100%;}
+    .mock-otp{display:flex;justify-content:center;gap:4px;margin:10px 0;}
+    .otp-b{width:26px;height:30px;border:2px solid #ccc;border-radius:6px;}
+    .otp-b.active{border-color:#0053e2;}
+    .step-label{font-size:.9rem;font-weight:700;color:#2E2F32;margin-bottom:4px;}
+    .step-desc{font-size:.78rem;color:#777;line-height:1.4;}
 
-    @media(max-width:768px){
-      .stat-num { font-size:1.6rem; }
-      .hero-title { font-size:2rem !important; }
+    /* ── BLUE CTA BAND ── */
+    .blue-band{background:#0053e2;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+    .blue-band h2{color:#fff;font-size:1.5rem;font-weight:800;}
+    .blue-band p{color:rgba(255,255,255,.85);font-size:.9rem;margin-top:6px;}
+    .btn-white{
+      background:#fff;color:#0053e2;border:none;border-radius:999px;
+      padding:14px 32px;font-size:1rem;font-weight:700;cursor:pointer;
+      text-decoration:none;display:inline-block;white-space:nowrap;
+      transition:background .18s,transform .15s;
+    }
+    .btn-white:hover{background:#f0f0f0;transform:translateY(-2px);}
+
+    /* ── FOOTER ── */
+    footer{background:#f5f5f5;padding:24px 48px;border-top:1px solid #e5e5e5;}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+    .footer-links a{color:#666;text-decoration:none;font-size:.8rem;margin-left:16px;}
+    .footer-links a:hover{color:#0053e2;}
+
+    /* ── FADE IN ── */
+    .fi{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+    .fi.in{opacity:1;transform:none;}
+
+    @media(max-width:900px){
+      .hero{flex-direction:column;padding:32px 24px 0;}
+      .hero-right{display:none;}
+      .hero-title{font-size:1.9rem;}
+      .section,.steps-section,.blue-band{padding:24px;}
+      .steps-grid{grid-template-columns:1fr;}
+      .pink-band{padding:18px 24px;}
+      .blue-band{flex-direction:column;text-align:center;}
+      .nav{padding:0 16px;}
     }
   </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════
-     NAV
-══════════════════════════════════════════ -->
-<nav style="background:#0053e2;" class="sticky top-0 z-50 shadow-lg">
-  <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-    <!-- Logo Walmart spark -->
-    <div class="flex items-center gap-3">
-      <svg class="spark-star" width="36" height="36" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g>
-          <ellipse cx="30" cy="8"  rx="6" ry="6"  fill="#ffc220"/>
-          <ellipse cx="30" cy="52" rx="6" ry="6"  fill="#ffc220"/>
-          <ellipse cx="8"  cy="30" rx="6" ry="6"  fill="#ffc220"/>
-          <ellipse cx="52" cy="30" rx="6" ry="6"  fill="#ffc220"/>
-          <ellipse cx="13" cy="13" rx="6" ry="6"  fill="#ffc220" transform="rotate(45 13 13)"/>
-          <ellipse cx="47" cy="47" rx="6" ry="6"  fill="#ffc220" transform="rotate(45 47 47)"/>
-          <ellipse cx="47" cy="13" rx="6" ry="6"  fill="#ffc220" transform="rotate(-45 47 13)"/>
-          <ellipse cx="13" cy="47" rx="6" ry="6"  fill="#ffc220" transform="rotate(-45 13 47)"/>
-        </g>
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div style="display:flex;align-items:center;gap:28px;">
+    <a class="nav-logo" href="https://www.sumabeneficios.com.mx/home?theme=walmart">
+      <span class="nav-logo-text">Walmart&nbsp;</span>
+      <!-- spark -->
+      <svg class="spark" width="18" height="18" viewBox="0 0 60 60" fill="none">
+        <ellipse cx="30" cy="7"  rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="30" cy="53" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="7"  cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="53" cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="13" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="47" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="47" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="13" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
       </svg>
-      <span class="text-white font-bold text-lg tracking-tight">Suma Beneficios</span>
-    </div>
-    <a href="https://www.sumabeneficios.com.mx/login?theme=walmart"
-       class="btn-primary text-sm py-2 px-5"
-       style="font-size:.85rem; padding:10px 22px;">
-      Regístrate gratis →
+      <span class="nav-logo-text"><span>Beneficios</span></span>
     </a>
+    <a class="nav-link" href="https://www.sumabeneficios.com.mx/home?theme=walmart">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" fill="#fff"/><rect x="14" y="3" width="7" height="7" rx="1" fill="#fff"/><rect x="3" y="14" width="7" height="7" rx="1" fill="#fff"/><rect x="14" y="14" width="7" height="7" rx="1" fill="#fff"/></svg>
+      Servicios
+    </a>
+  </div>
+  <div class="nav-right">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="#fff" stroke-width="1.8"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <div style="line-height:1.15;">
+      <div style="font-size:.7rem;opacity:.8;">Iniciar sesión</div>
+      <strong>Cuenta</strong>
+    </div>
   </div>
 </nav>
 
-<!-- ══════════════════════════════════════════
-     HERO
-══════════════════════════════════════════ -->
-<section class="hero px-6 py-20 md:py-28">
-  <div class="max-w-6xl mx-auto relative z-10">
-    <div class="max-w-3xl">
-      <!-- Trust badges -->
-      <div class="flex flex-wrap gap-3 mb-8">
-        <span class="trust-badge">✅ Gratis para empleados y clientes Walmart</span>
-        <span class="trust-badge">🔒 100% seguro</span>
-        <span class="trust-badge">⚡ Registro en 2 minutos</span>
-      </div>
-      <!-- Headline -->
-      <h1 class="hero-title text-white font-extrabold leading-tight mb-6"
-          style="font-size:2.9rem; line-height:1.15;">
-        Accede a cientos de<br/>
-        <span style="color:#ffc220;">descuentos exclusivos</span><br/>
-        solo por registrarte
-      </h1>
-      <p class="text-white mb-10 text-lg leading-relaxed" style="opacity:.9; max-width:560px;">
-        Suma Beneficios es la plataforma de Walmart México donde obtienes
-        descuentos reales en restaurantes, entretenimiento, salud, viajes, belleza
-        y mucho más — <strong style="color:#ffc220;">todo con una sola cuenta gratuita.</strong>
-      </p>
-      <!-- CTAs -->
-      <div class="flex flex-wrap gap-4 mb-14">
-        <a href="https://www.sumabeneficios.com.mx/login?theme=walmart"
-           class="btn-primary" style="font-size:1.1rem; padding:18px 44px;">
-          🎉 Crear mi cuenta gratis
-        </a>
-        <a href="https://www.sumabeneficios.com.mx/home?theme=walmart"
-           class="btn-secondary">
-          Ver todos los beneficios
-        </a>
-      </div>
-      <!-- Stats -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="stat-card fade-in">
-          <div class="stat-num">+500</div>
-          <div class="stat-label">Marcas con descuento</div>
-        </div>
-        <div class="stat-card fade-in">
-          <div class="stat-num">80%</div>
-          <div class="stat-label">Descuento máximo</div>
-        </div>
-        <div class="stat-card fade-in">
-          <div class="stat-num">0$</div>
-          <div class="stat-label">Costo de membresía</div>
-        </div>
-        <div class="stat-card fade-in">
-          <div class="stat-num">24/7</div>
-          <div class="stat-label">Acceso a tus beneficios</div>
-        </div>
-      </div>
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <!-- confetti decorations -->
+  <div style="position:absolute;top:30px;right:200px;width:12px;height:4px;background:#5BC4F5;border-radius:2px;transform:rotate(-30deg);"></div>
+  <div style="position:absolute;top:60px;right:350px;width:8px;height:8px;background:#F5A623;border-radius:50%;"></div>
+  <div style="position:absolute;top:100px;right:180px;width:10px;height:4px;background:#7AC560;border-radius:2px;transform:rotate(20deg);"></div>
+  <div style="position:absolute;top:180px;right:420px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid #FF6B6B;"></div>
+  <div style="position:absolute;top:50px;right:500px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:10px solid #5BC4F5;"></div>
+
+  <div class="hero-left fi">
+    <!-- Mini logo -->
+    <div class="hero-logo">
+      <span class="hero-logo-wm">Walmart</span>
+      <svg class="spark" width="16" height="16" viewBox="0 0 60 60" fill="none">
+        <ellipse cx="30" cy="7"  rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="30" cy="53" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="7"  cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="53" cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="13" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="47" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="47" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
+        <ellipse cx="13" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
+      </svg>
+      <span class="hero-logo-ben">Beneficios</span>
     </div>
+
+    <h1 class="hero-title">Regístrate y<br/>empieza a ahorrar</h1>
+    <p class="hero-sub">Da tu número celular en caja cada que compres en Walmart y recibe descuentos exclusivos en restaurantes, entretenimiento, salud, viajes y mucho más.</p>
+    <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink">Regístrate</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-circle"></div>
+    <img class="hero-gift"
+      src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt7907586e1474b5e4/68e69c32e1cc9f2eb7bff9e9/or-hero-banner--image-desktop.png"
+      alt="Beneficios Walmart"
+      onerror="this.style.display='none'"/>
   </div>
 </section>
 
-<!-- wave separator -->
-<div class="wave" style="background:#0053e2;">
-  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:60px;">
-    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
-  </svg>
+<!-- ═══ PINK BAND ═══ -->
+<div class="pink-band fi">
+  <p class="pink-band-title">Disfruta descuentos y promociones exclusivas</p>
+  <div class="pink-pill">
+    <div class="avatars">
+      <img class="avatar" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt0c81007d7a07a8a2/68bef3b4fb4ff5fcd3138634/b2233af5eaaa66499916a4a89b1c52acbe944c44.jpg?branch=stage&width=200" alt="" onerror="this.style.background='#F81C80'"/>
+      <img class="avatar" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt2848c6eeeb8fc072/68bef38c8724bf2c02ca4bae/1af2086220affecd5f498aeca93f64918a91bf86.jpg?branch=stage&width=200" alt="" onerror="this.style.background='#d91570'"/>
+      <img class="avatar" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltb6f64e3d41af3ae3/68bef38bfb4ff55d1f138610/b39718aa6586c35e57fd4a9310aee86c5b9d21e9.jpg?branch=stage&width=200" alt="" onerror="this.style.background='#b0105e'"/>
+      <img class="avatar" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt112e5e38398e2220/68bef38c74887332d6ede00b/df808745d4eeae509bbfb902288411fb819999c2.jpg?branch=stage&width=200" alt="" onerror="this.style.background='#880e48'"/>
+    </div>
+    Más de <span class="count">90 millones</span> de personas participan en el programa
+  </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     ¿POR QUÉ REGISTRARSE? — BENEFITS GRID
-══════════════════════════════════════════ -->
-<section class="py-20 px-6" style="background:#fff;">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center mb-14 fade-in">
-      <span class="inline-block text-sm font-semibold px-4 py-1 rounded-full mb-4"
-            style="background:#eef3ff; color:#0053e2;">¿Por qué registrarse?</span>
-      <h2 class="font-extrabold mb-4" style="font-size:2.2rem; color:#1a1a1a;">
-        Una cuenta, infinitos ahorros
-      </h2>
-      <p class="text-gray-500 max-w-xl mx-auto text-lg">
-        Con Suma Beneficios tienes acceso inmediato a descuentos en las categorías que más usas en tu día a día.
+<!-- ═══ BRANDS TICKER ═══ -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker">
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blteb616c4edfd3d2b9/698e1ff2f22c5f4dc6c79e48/Chilim_Balam_Logos_card_Desktop.svg" alt="ChilimBalam"/>
+    <span class="ticker-text">Starbucks</span>
+    <span class="ticker-text">Smart Fit</span>
+    <span class="ticker-text">Apple TV</span>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt76c859d15644b198/69d3f0fc26c45cb593da874a/BN_WOW_Logos_Universal_Logos_card_Desktop.svg" alt="Universal+"/>
+    <span class="ticker-text">McDonald's</span>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltae30e16506972778/69eb872c71dacdeb0ae9c299/KFC_WOW_Logos_KFC_Logos_card_Desktop.svg" alt="KFC"/>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt05caa296cdf78c9e/69fb6dd18778104805a3e607/Hooters_Logos_card_Desktop.svg" alt="Hooters"/>
+    <span class="ticker-text">Domino's</span>
+    <span class="ticker-text">Cinépolis</span>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt9ca56a775bdb8f61/6939f1f87f53bd4cacaa1199/Dairy_Queen_Logos_card_Desktop.svg" alt="Dairy Queen"/>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltfe099ab7ef0296fd/6944872d9dd7d11b2d53e89c/McDonald_s_Logos_card_Desktop.svg" alt="McDonalds"/>
+    <!-- duplicate for infinite scroll -->
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blteb616c4edfd3d2b9/698e1ff2f22c5f4dc6c79e48/Chilim_Balam_Logos_card_Desktop.svg" alt="ChilimBalam"/>
+    <span class="ticker-text">Starbucks</span>
+    <span class="ticker-text">Smart Fit</span>
+    <span class="ticker-text">Apple TV</span>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt76c859d15644b198/69d3f0fc26c45cb593da874a/BN_WOW_Logos_Universal_Logos_card_Desktop.svg" alt="Universal+"/>
+    <span class="ticker-text">McDonald's</span>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltae30e16506972778/69eb872c71dacdeb0ae9c299/KFC_WOW_Logos_KFC_Logos_card_Desktop.svg" alt="KFC"/>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt05caa296cdf78c9e/69fb6dd18778104805a3e607/Hooters_Logos_card_Desktop.svg" alt="Hooters"/>
+    <span class="ticker-text">Domino's</span>
+    <span class="ticker-text">Cinépolis</span>
+    <img class="ticker-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt9ca56a775bdb8f61/6939f1f87f53bd4cacaa1199/Dairy_Queen_Logos_card_Desktop.svg" alt="Dairy Queen"/>
+  </div>
+</div>
+
+<!-- ═══ NOVEDADES / BENEFICIOS ═══ -->
+<section class="section fi">
+  <p class="sec-title">¿Por qué registrarte?</p>
+  <div class="cards-row">
+
+    <div class="benefit-card">
+      <div class="card-logo-area">
+        <img class="card-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt76c859d15644b198/69d3f0fc26c45cb593da874a/BN_WOW_Logos_Universal_Logos_card_Desktop.svg" alt="Universal+"/>
+      </div>
+      <span class="card-badge">1 mes de prueba</span>
+      <img class="card-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltfafb6e929cc4e190/69fbd2d54989fe678c2a0e84/Universal_1mes_FEATURED_Desktop.png" alt="Universal+" onerror="this.style.background='#eee'"/>
+      <p class="card-caption">GRATIS DE UNIVERSAL+</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="card-logo-area">
+        <img class="card-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt05caa296cdf78c9e/69fb6dd18778104805a3e607/Hooters_Logos_card_Desktop.svg" alt="Hooters"/>
+      </div>
+      <span class="card-badge">15% de descuento</span>
+      <img class="card-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt588a1855af2b641c/69fbd493a3c4f5de701d4e8a/Hooters_15_FEATURED_Desktop.png" alt="Hooters" onerror="this.style.background='#eee'"/>
+      <p class="card-caption">en su consumo total</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="card-logo-area">
+        <img class="card-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltd1f08a218c803997/69e11eecb45f43cf6c951b68/Tanya_Moss_Logos_card_Desktop.svg" alt="Tanya Moss"/>
+      </div>
+      <span class="card-badge">15% de descuento</span>
+      <img class="card-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blta485b18ce06d2757/69fbd66750f7ae13f191d8c0/Tanya_Moss_15_FEATURED_Desktop.png" alt="Tanya Moss" onerror="this.style.background='#eee'"/>
+      <p class="card-caption">en compras online</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="card-logo-area">
+        <img class="card-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltae30e16506972778/69eb872c71dacdeb0ae9c299/KFC_WOW_Logos_KFC_Logos_card_Desktop.svg" alt="KFC"/>
+      </div>
+      <span class="card-badge">Descuento especial</span>
+      <img class="card-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt8aaa9c804ddfd41d/69fbd818e0e670d3021ebf91/KFC_Big_Kream_FEATURED_Desktop.png" alt="KFC" onerror="this.style.background='#eee'"/>
+      <p class="card-caption">en productos KFC</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="card-logo-area">
+        <img class="card-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blteb616c4edfd3d2b9/698e1ff2f22c5f4dc6c79e48/Chilim_Balam_Logos_card_Desktop.svg" alt="Chilim Balam"/>
+      </div>
+      <span class="card-badge">30% de descuento</span>
+      <img class="card-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt505293fdb822f357/698e1b2400053b10c3554341/Chilim_Balam_30_FEATURED_Desktop.png" alt="Chilim Balam" onerror="this.style.background='#eee'"/>
+      <p class="card-caption">en consumo total</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="card-logo-area">
+        <img class="card-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt9ca56a775bdb8f61/6939f1f87f53bd4cacaa1199/Dairy_Queen_Logos_card_Desktop.svg" alt="Dairy Queen"/>
+      </div>
+      <span class="card-badge">Descuento exclusivo</span>
+      <img class="card-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltbf77511bc92db461/69dfd56830988038c8393752/Dairy_Queen_2_blizz_FEATURED_Desktop.png" alt="Dairy Queen" onerror="this.style.background='#eee'"/>
+      <p class="card-caption">en Dairy Queen</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ EXCLUSIVOS WALMART ═══ -->
+<section class="section fi" style="padding-top:8px;">
+  <p class="sec-title">Exclusivos Walmart</p>
+  <div class="excl-cards">
+
+    <div class="excl-card" style="background:#FFD100;color:#1a1a1a;">
+      <div style="font-size:1.4rem;font-weight:900;color:#1a1a1a;margin-bottom:6px;">bait</div>
+      <p class="excl-text">Registra tu línea Bait y recibe <strong>Megas gratis</strong> por tus compras</p>
+    </div>
+
+    <div class="excl-card" style="background:#263E86;color:#fff;">
+      <div style="font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:6px;">sam's club ◇</div>
+      <p class="excl-text" style="color:rgba(255,255,255,.9);">Sam's Club me da más,
+        <span class="excl-badge" style="background:#F81C80;color:#fff;">¡hazte socio!</span>
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-      <!-- Restaurantes -->
-      <div class="benefit-card fade-in">
-        <div class="benefit-icon" style="background:#fff3e0;">🍔</div>
-        <h3 class="font-bold text-lg mb-2">Restaurantes</h3>
-        <p class="text-gray-500 text-sm">
-          Hasta <strong style="color:#0053e2;">50% de descuento</strong> en cadenas como Little Caesars,
-          Domino's, Subway, Wings y cientos de restaurantes locales.
-        </p>
-      </div>
-
-      <!-- Entretenimiento -->
-      <div class="benefit-card fade-in">
-        <div class="benefit-icon" style="background:#e8f5e9;">🎬</div>
-        <h3 class="font-bold text-lg mb-2">Entretenimiento</h3>
-        <p class="text-gray-500 text-sm">
-          Boletos de cine, parques de diversiones, eventos y experiencias con
-          <strong style="color:#0053e2;">descuentos exclusivos</strong> todo el año.
-        </p>
-      </div>
-
-      <!-- Salud y Bienestar -->
-      <div class="benefit-card fade-in">
-        <div class="benefit-icon" style="background:#fce4ec;">❤️‍🩹</div>
-        <h3 class="font-bold text-lg mb-2">Salud y Bienestar</h3>
-        <p class="text-gray-500 text-sm">
-          Farmacias, consultas médicas, laboratorios, ópticas y gimnasios con
-          <strong style="color:#0053e2;">precios preferenciales</strong>.
-        </p>
-      </div>
-
-      <!-- Viajes -->
-      <div class="benefit-card fade-in">
-        <div class="benefit-icon" style="background:#e3f2fd;">✈️</div>
-        <h3 class="font-bold text-lg mb-2">Viajes y Hospedaje</h3>
-        <p class="text-gray-500 text-sm">
-          Hoteles, vuelos, renta de autos y paquetes vacacionales con
-          <strong style="color:#0053e2;">hasta 40% off</strong>.
-        </p>
-      </div>
-
-      <!-- Belleza -->
-      <div class="benefit-card fade-in">
-        <div class="benefit-icon" style="background:#f3e5f5;">💅</div>
-        <h3 class="font-bold text-lg mb-2">Belleza y Moda</h3>
-        <p class="text-gray-500 text-sm">
-          Peluquerías, spas, tiendas de ropa y accesorios con descuentos que
-          <strong style="color:#0053e2;">no encontrarás en otro lado</strong>.
-        </p>
-      </div>
-
-      <!-- Educación y más -->
-      <div class="benefit-card fade-in">
-        <div class="benefit-icon" style="background:#e8eaf6;">📚</div>
-        <h3 class="font-bold text-lg mb-2">Educación y más</h3>
-        <p class="text-gray-500 text-sm">
-          Cursos, seguros, tecnología y servicios del hogar. Tu membresía Suma Beneficios
-          <strong style="color:#0053e2;">cubre todo</strong>.
-        </p>
-      </div>
-
-    </div>
-
-    <!-- Categories pill cloud -->
-    <div class="mt-14 text-center fade-in">
-      <p class="text-gray-400 text-sm mb-6 font-medium uppercase tracking-widest">Y muchas más categorías</p>
-      <div class="flex flex-wrap justify-center gap-3">
-        <span class="cat-pill">🏋️ Gimnasios</span>
-        <span class="cat-pill">🎮 Entretenimiento digital</span>
-        <span class="cat-pill">🚗 Autoservicio</span>
-        <span class="cat-pill">🏥 Seguros</span>
-        <span class="cat-pill">🌮 Comida rápida</span>
-        <span class="cat-pill">✈️ Aerolíneas</span>
-        <span class="cat-pill">💊 Farmacias</span>
-        <span class="cat-pill">🎓 Cursos</span>
-        <span class="cat-pill">🛒 Supermercados</span>
-        <span class="cat-pill">🎵 Música y streaming</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════
-     ASÍ DE FÁCIL — PASOS DEL REGISTRO
-══════════════════════════════════════════ -->
-<section class="py-20 px-6" style="background:#f7f9ff;">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center mb-14 fade-in">
-      <span class="inline-block text-sm font-semibold px-4 py-1 rounded-full mb-4"
-            style="background:#dde8ff; color:#0053e2;">Así de fácil es registrarse</span>
-      <h2 class="font-extrabold mb-4" style="font-size:2.2rem; color:#1a1a1a;">
-        3 pasos y listo 🚀
-      </h2>
-      <p class="text-gray-500 max-w-lg mx-auto">
-        El proceso es rápido, seguro y completamente gratuito. Esto es lo que vas a ver:
+    <div class="excl-card" style="background:#E5EFFF;color:#0053e2;">
+      <div style="font-size:.85rem;font-weight:700;color:#0053e2;margin-bottom:4px;">Walmart ✦ Salud</div>
+      <div style="font-size:.75rem;color:#555;margin-bottom:10px;">Centro de Servicios Médicos</div>
+      <p class="excl-text" style="color:#2E2F32;">Consulta Médica sin costo con
+        <span class="excl-badge" style="background:#FFC220;color:#1a1a1a;">Programa Salud</span>
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-      <!-- Paso 1 -->
-      <div class="step-card fade-in">
-        <div class="step-num">1</div>
-        <!-- Mini mock de imagen 1 -->
-        <div class="step-screen mb-4">
-          <div class="flex justify-center mb-3">
-            <svg width="28" height="28" viewBox="0 0 60 60" fill="none">
-              <ellipse cx="30" cy="8"  rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="30" cy="52" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="8"  cy="30" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="52" cy="30" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="14" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="46" cy="46" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="46" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="14" cy="46" rx="5" ry="5"  fill="#ffc220"/>
-            </svg>
-          </div>
-          <p class="text-xs font-bold text-center text-gray-700 mb-3">Inicia sesión o crea una cuenta</p>
-          <div class="step-field"></div>
-          <div class="mt-2 w-full h-7 rounded-full" style="background:#0053e2;"></div>
-        </div>
-        <h3 class="font-bold text-base mb-1">Ingresa tu teléfono o email</h3>
-        <p class="text-gray-500 text-sm">Escribe tu número celular o correo electrónico para comenzar.</p>
-      </div>
-
-      <!-- Paso 2 -->
-      <div class="step-card fade-in">
-        <div class="step-num">2</div>
-        <div class="step-screen mb-4">
-          <div class="flex justify-center mb-2">
-            <svg width="22" height="22" viewBox="0 0 60 60" fill="none">
-              <ellipse cx="30" cy="8"  rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="30" cy="52" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="8"  cy="30" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="52" cy="30" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="14" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="46" cy="46" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="46" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="14" cy="46" rx="5" ry="5"  fill="#ffc220"/>
-            </svg>
-          </div>
-          <p class="text-xs font-bold text-center text-gray-700 mb-2">Llena tus datos</p>
-          <div class="step-field" style="height:22px;"></div>
-          <div class="step-field" style="height:22px;"></div>
-          <div class="step-field" style="height:22px;"></div>
-          <div class="mt-2 w-full h-7 rounded-full" style="background:#0053e2;"></div>
-        </div>
-        <h3 class="font-bold text-base mb-1">Completa tu perfil</h3>
-        <p class="text-gray-500 text-sm">Nombre, apellido, correo y contraseña. Solo lo esencial.</p>
-      </div>
-
-      <!-- Paso 3 -->
-      <div class="step-card fade-in">
-        <div class="step-num">3</div>
-        <div class="step-screen mb-4">
-          <div class="flex justify-center mb-2">
-            <svg width="22" height="22" viewBox="0 0 60 60" fill="none">
-              <ellipse cx="30" cy="8"  rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="30" cy="52" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="8"  cy="30" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="52" cy="30" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="14" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="46" cy="46" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="46" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-              <ellipse cx="14" cy="46" rx="5" ry="5"  fill="#ffc220"/>
-            </svg>
-          </div>
-          <p class="text-xs font-bold text-center text-gray-700 mb-2">Verifica tu número</p>
-          <div class="flex justify-center gap-1 my-3">
-            <span class="otp-box active"></span>
-            <span class="otp-box"></span>
-            <span class="otp-box"></span>
-            <span class="otp-box"></span>
-            <span class="otp-box"></span>
-            <span class="otp-box"></span>
-          </div>
-          <div class="mt-2 w-full h-7 rounded-full" style="background:#0053e2;"></div>
-        </div>
-        <h3 class="font-bold text-base mb-1">Confirma con tu código</h3>
-        <p class="text-gray-500 text-sm">Ingresa el código de 6 dígitos que te enviamos por SMS. ¡Y ya estás dentro!</p>
-      </div>
-
-    </div>
-
-    <!-- Progress indicator -->
-    <div class="flex items-center justify-center gap-2 mt-10 fade-in">
-      <div class="h-2 rounded-full" style="width:80px;background:#0053e2;"></div>
-      <div class="h-2 rounded-full" style="width:80px;background:#c7d4f5;"></div>
-      <div class="h-2 rounded-full" style="width:80px;background:#c7d4f5;"></div>
-    </div>
-    <p class="text-center text-gray-400 text-sm mt-3">Promedio: menos de 2 minutos para completar el registro</p>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════
-     SOCIAL PROOF / TRUST
-══════════════════════════════════════════ -->
-<section class="py-16 px-6" style="background:#fff;">
-  <div class="max-w-4xl mx-auto text-center fade-in">
-    <p class="text-gray-400 text-sm font-semibold uppercase tracking-widest mb-8">Confían en Suma Beneficios</p>
-    <div class="flex flex-wrap justify-center items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Walmart_logo.svg/240px-Walmart_logo.svg.png"
-           alt="Walmart" class="h-8 object-contain" onerror="this.style.display='none'"/>
-      <span class="text-2xl font-black text-gray-300">Little Caesars</span>
-      <span class="text-2xl font-black text-gray-300">Domino's</span>
-      <span class="text-2xl font-black text-gray-300">Subway</span>
-      <span class="text-2xl font-black text-gray-300">Cinépolis</span>
-    </div>
+<!-- ═══ CATEGORÍAS ═══ -->
+<section class="section fi" style="padding-top:8px;">
+  <p class="sec-title">Categorías</p>
+  <div class="tabs" role="tablist">
+    <button class="tab active" onclick="setTab(this,'mas-usados')" role="tab">Más usados</button>
+    <button class="tab" onclick="setTab(this,'salud')" role="tab">Programa Salud</button>
+    <button class="tab" onclick="setTab(this,'entretenimiento')" role="tab">Compras y entretenimiento</button>
+    <button class="tab" onclick="setTab(this,'antojo')" role="tab">Para saciar tu antojo</button>
+    <button class="tab" onclick="setTab(this,'familia')" role="tab">Plan con familia o amigos</button>
+    <button class="tab" onclick="setTab(this,'bienestar')" role="tab">Bienestar y cuidado personal</button>
+  </div>
 
-    <!-- Testimonial strip -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14">
-      <div class="bg-gray-50 rounded-2xl p-6 text-left border border-gray-100">
-        <div class="flex gap-1 text-yellow-400 mb-3">★★★★★</div>
-        <p class="text-gray-600 text-sm mb-3">"Me ahorro en promedio $500 al mes solo en restaurantes. El registro fue súper rápido."</p>
-        <p class="text-gray-800 font-semibold text-sm">— María G., CDMX</p>
+  <div id="mas-usados">
+    <p style="font-size:1rem;font-weight:700;margin-bottom:16px;">Más Usados</p>
+    <div class="cards-row">
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area"><span style="font-size:.8rem;font-weight:700;color:#1ed760;">Spotify Premium</span></div>
+        <span class="card-badge">Hasta 4 meses</span>
+        <div style="height:100px;background:linear-gradient(135deg,#191414,#1ed760);display:flex;align-items:center;justify-content:center;font-size:2rem;">🎵</div>
+        <p class="card-caption">de Spotify Premium sin costo</p>
       </div>
-      <div class="bg-gray-50 rounded-2xl p-6 text-left border border-gray-100">
-        <div class="flex gap-1 text-yellow-400 mb-3">★★★★★</div>
-        <p class="text-gray-600 text-sm mb-3">"Los descuentos de cine son increíbles. Vale muchísimo la pena y es completamente gratis."</p>
-        <p class="text-gray-800 font-semibold text-sm">— Carlos R., Monterrey</p>
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area"><span style="font-size:.85rem;font-weight:700;">cinépolis</span></div>
+        <span class="card-badge">35% de descuento</span>
+        <div style="height:100px;background:linear-gradient(135deg,#2c2c6e,#6b21a8);display:flex;align-items:center;justify-content:center;font-size:2rem;">🎬</div>
+        <p class="card-caption">en la compra de tus boletos</p>
       </div>
-      <div class="bg-gray-50 rounded-2xl p-6 text-left border border-gray-100">
-        <div class="flex gap-1 text-yellow-400 mb-3">★★★★★</div>
-        <p class="text-gray-600 text-sm mb-3">"Encontré descuentos en el gimnasio y en mi farmacia favorita. ¡Nunca pensé que sería tan fácil!"</p>
-        <p class="text-gray-800 font-semibold text-sm">— Ana L., Guadalajara</p>
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area"><span style="font-size:.8rem;font-weight:700;color:#0053e2;">Walmart ✦ Salud</span></div>
+        <span class="card-badge">1 mes gratis</span>
+        <div style="height:100px;background:linear-gradient(135deg,#CCE6FF,#0053e2);display:flex;align-items:center;justify-content:center;font-size:2rem;">💊</div>
+        <p class="card-caption">en Programa Familiar de Salud</p>
+      </div>
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area"><span style="font-size:.85rem;font-weight:700;">cinépolis</span></div>
+        <span class="card-badge">Combo exclusivo</span>
+        <div style="height:100px;background:linear-gradient(135deg,#ffeab2,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:2rem;">🍿</div>
+        <p class="card-caption">Combo palomitas + refresco</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="salud" style="display:none">
+    <div class="cards-row">
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area" style="font-size:.8rem;font-weight:700;color:#0053e2;">Walmart ✦ Salud</div>
+        <span class="card-badge">Consulta gratis</span>
+        <div style="height:100px;background:#CCE6FF;display:flex;align-items:center;justify-content:center;font-size:2rem;">🩺</div>
+        <p class="card-caption">Consulta Médica sin costo</p>
+      </div>
+    </div>
+  </div>
+  <div id="entretenimiento" style="display:none">
+    <div class="cards-row">
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area" style="font-size:.8rem;font-weight:700;">Apple TV</div>
+        <span class="card-badge">3 meses gratis</span>
+        <div style="height:100px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:2rem;">📺</div>
+        <p class="card-caption">Apple TV+ sin costo</p>
+      </div>
+    </div>
+  </div>
+  <div id="antojo" style="display:none">
+    <div class="cards-row">
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area"><img class="card-logo" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/bltae30e16506972778/69eb872c71dacdeb0ae9c299/KFC_WOW_Logos_KFC_Logos_card_Desktop.svg" alt="KFC"/></div>
+        <span class="card-badge">Descuento especial</span>
+        <img class="card-img" src="https://azure-na-images.contentstack.com/v3/assets/blt409dd356f63b54c9/blt8aaa9c804ddfd41d/69fbd818e0e670d3021ebf91/KFC_Big_Kream_FEATURED_Desktop.png" alt="KFC" onerror="this.style.background='#eee'"/>
+        <p class="card-caption">en productos KFC</p>
+      </div>
+    </div>
+  </div>
+  <div id="familia" style="display:none">
+    <div class="cards-row">
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area" style="font-size:.8rem;font-weight:700;">Price Travel</div>
+        <span class="card-badge">Hasta 40% off</span>
+        <div style="height:100px;background:linear-gradient(135deg,#0ea5e9,#0369a1);display:flex;align-items:center;justify-content:center;font-size:2rem;">✈️</div>
+        <p class="card-caption">en paquetes vacacionales</p>
+      </div>
+    </div>
+  </div>
+  <div id="bienestar" style="display:none">
+    <div class="cards-row">
+      <div class="benefit-card" style="flex:0 0 200px;">
+        <div class="card-logo-area" style="font-size:.8rem;font-weight:700;">Smart Fit</div>
+        <span class="card-badge">Membresía especial</span>
+        <div style="height:100px;background:linear-gradient(135deg,#fbbf24,#d97706);display:flex;align-items:center;justify-content:center;font-size:2rem;">🏋️</div>
+        <p class="card-caption">Gimnasio a precio preferencial</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════
-     FINAL CTA
-══════════════════════════════════════════ -->
-<section class="py-20 px-6" style="background: linear-gradient(135deg,#0041b0 0%,#0053e2 100%);">
-  <div class="max-w-3xl mx-auto text-center fade-in">
-    <div class="mb-6 flex justify-center">
-      <svg width="56" height="56" viewBox="0 0 60 60" fill="none">
-        <ellipse cx="30" cy="8"  rx="6" ry="6"  fill="#ffc220"/>
-        <ellipse cx="30" cy="52" rx="6" ry="6"  fill="#ffc220"/>
-        <ellipse cx="8"  cy="30" rx="6" ry="6"  fill="#ffc220"/>
-        <ellipse cx="52" cy="30" rx="6" ry="6"  fill="#ffc220"/>
-        <ellipse cx="13" cy="13" rx="6" ry="6"  fill="#ffc220"/>
-        <ellipse cx="47" cy="47" rx="6" ry="6"  fill="#ffc220"/>
-        <ellipse cx="47" cy="13" rx="6" ry="6"  fill="#ffc220"/>
-        <ellipse cx="13" cy="47" rx="6" ry="6"  fill="#ffc220"/>
-      </svg>
+<!-- ═══ ASÍ ES EL REGISTRO ═══ -->
+<section class="steps-section fi">
+  <p class="sec-title">Así es el proceso de registro — ¡solo 3 pasos!</p>
+  <p style="color:#666;font-size:.9rem;margin-bottom:24px;">Esto es lo que vas a ver cuando presiones "Regístrate":</p>
+  <div class="steps-grid">
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-mock">
+        <div style="display:flex;justify-content:center;margin-bottom:8px;">
+          <svg width="20" height="20" viewBox="0 0 60 60" fill="none">
+            <ellipse cx="30" cy="7" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="30" cy="53" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="7" cy="30" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="53" cy="30" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="13" cy="13" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="47" cy="47" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="47" cy="13" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="13" cy="47" rx="5" ry="5" fill="#FFC220"/>
+          </svg>
+        </div>
+        <p style="font-size:.7rem;font-weight:700;text-align:center;margin-bottom:8px;">Inicia sesión o crea una cuenta</p>
+        <p style="font-size:.65rem;text-align:center;color:#888;margin-bottom:6px;">Para disfrutar de todos los beneficios</p>
+        <div class="mock-field"></div>
+        <div class="mock-btn"></div>
+      </div>
+      <p class="step-label">Ingresa tu teléfono o email</p>
+      <p class="step-desc">Escribe tu número celular o correo electrónico para comenzar tu registro.</p>
     </div>
-    <h2 class="text-white font-extrabold mb-4" style="font-size:2.4rem;">
-      ¿Listo para empezar a ahorrar?
-    </h2>
-    <p class="text-white mb-10 text-lg" style="opacity:.9;">
-      Únete gratis hoy y accede a cientos de descuentos exclusivos en tu ciudad.
-      <br/>El registro toma menos de 2 minutos.
-    </p>
-    <a href="https://www.sumabeneficios.com.mx/login?theme=walmart"
-       class="btn-primary" style="font-size:1.15rem; padding:20px 52px;">
-      🎉 Crear mi cuenta ahora — Es gratis
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-mock">
+        <div style="display:flex;justify-content:center;margin-bottom:8px;">
+          <svg width="20" height="20" viewBox="0 0 60 60" fill="none">
+            <ellipse cx="30" cy="7" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="30" cy="53" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="7" cy="30" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="53" cy="30" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="13" cy="13" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="47" cy="47" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="47" cy="13" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="13" cy="47" rx="5" ry="5" fill="#FFC220"/>
+          </svg>
+        </div>
+        <p style="font-size:.7rem;font-weight:700;text-align:center;margin-bottom:8px;">Llena tus datos</p>
+        <div class="mock-field"></div>
+        <div class="mock-field"></div>
+        <div class="mock-field"></div>
+        <div class="mock-btn"></div>
+      </div>
+      <p class="step-label">Completa tu perfil</p>
+      <p class="step-desc">Nombre, apellido, correo y contraseña. Solo lo esencial, rápido y sencillo.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-mock">
+        <div style="display:flex;justify-content:center;margin-bottom:8px;">
+          <svg width="20" height="20" viewBox="0 0 60 60" fill="none">
+            <ellipse cx="30" cy="7" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="30" cy="53" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="7" cy="30" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="53" cy="30" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="13" cy="13" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="47" cy="47" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="47" cy="13" rx="5" ry="5" fill="#FFC220"/>
+            <ellipse cx="13" cy="47" rx="5" ry="5" fill="#FFC220"/>
+          </svg>
+        </div>
+        <p style="font-size:.7rem;font-weight:700;text-align:center;margin-bottom:8px;">Ingresa el código de verificación</p>
+        <div class="mock-otp">
+          <div class="otp-b active"></div><div class="otp-b"></div><div class="otp-b"></div>
+          <div class="otp-b"></div><div class="otp-b"></div><div class="otp-b"></div>
+        </div>
+        <div class="mock-btn"></div>
+      </div>
+      <p class="step-label">Verifica con tu código</p>
+      <p class="step-desc">Ingresa el código de 6 dígitos que te enviamos por SMS. ¡Y ya estás dentro!</p>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:32px;">
+    <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-pink" style="font-size:1.05rem;padding:15px 40px;">
+      Crear mi cuenta — Es gratis ✨
     </a>
-    <div class="flex justify-center gap-6 mt-8 flex-wrap">
-      <span class="trust-badge">🔒 Datos 100% seguros</span>
-      <span class="trust-badge">✅ Sin costo oculto</span>
-      <span class="trust-badge">⚡ Acceso inmediato</span>
-    </div>
+    <p style="font-size:.8rem;color:#999;margin-top:12px;">Sin costo oculto · Datos 100% seguros · Acceso inmediato</p>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════
-     FOOTER
-══════════════════════════════════════════ -->
-<footer style="background:#1a1a1a; color:#aaa;" class="py-10 px-6">
-  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
-    <div class="flex items-center gap-2">
-      <svg width="24" height="24" viewBox="0 0 60 60" fill="none">
-        <ellipse cx="30" cy="8"  rx="5" ry="5"  fill="#ffc220"/>
-        <ellipse cx="30" cy="52" rx="5" ry="5"  fill="#ffc220"/>
-        <ellipse cx="8"  cy="30" rx="5" ry="5"  fill="#ffc220"/>
-        <ellipse cx="52" cy="30" rx="5" ry="5"  fill="#ffc220"/>
-        <ellipse cx="14" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-        <ellipse cx="46" cy="46" rx="5" ry="5"  fill="#ffc220"/>
-        <ellipse cx="46" cy="14" rx="5" ry="5"  fill="#ffc220"/>
-        <ellipse cx="14" cy="46" rx="5" ry="5"  fill="#ffc220"/>
+<!-- ═══ BLUE CTA BAND ═══ -->
+<div class="blue-band fi">
+  <div>
+    <h2>Programa Salud</h2>
+    <p>Accede a consultas médicas sin costo y descuentos en farmacias, laboratorios y más.</p>
+  </div>
+  <a href="https://www.sumabeneficios.com.mx/login?theme=walmart" class="btn-white">Ver beneficios de salud</a>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <svg width="16" height="16" viewBox="0 0 60 60" fill="none">
+        <ellipse cx="30" cy="7" rx="5" ry="5" fill="#FFC220"/>
+        <ellipse cx="30" cy="53" rx="5" ry="5" fill="#FFC220"/>
+        <ellipse cx="7" cy="30" rx="5" ry="5" fill="#FFC220"/>
+        <ellipse cx="53" cy="30" rx="5" ry="5" fill="#FFC220"/>
+        <ellipse cx="13" cy="13" rx="5" ry="5" fill="#FFC220"/>
+        <ellipse cx="47" cy="47" rx="5" ry="5" fill="#FFC220"/>
+        <ellipse cx="47" cy="13" rx="5" ry="5" fill="#FFC220"/>
+        <ellipse cx="13" cy="47" rx="5" ry="5" fill="#FFC220"/>
       </svg>
-      <span class="text-white font-semibold">Suma Beneficios</span>
+      <span style="font-size:.85rem;font-weight:700;color:#2E2F32;">Walmart Beneficios</span>
     </div>
-    <p>© 2025 Walmart de México. Todos los derechos reservados.</p>
-    <div class="flex gap-4">
-      <a href="https://www.sumabeneficios.com.mx/home?theme=walmart" style="color:#aaa;" class="hover:text-white transition-colors">Aviso de Privacidad</a>
-      <a href="https://www.sumabeneficios.com.mx/home?theme=walmart" style="color:#aaa;" class="hover:text-white transition-colors">Términos y Condiciones</a>
+    <p style="font-size:.78rem;color:#888;">© 2025 Walmart de México y Centroamérica. Todos los derechos reservados.</p>
+    <div class="footer-links">
+      <a href="#">Aviso de Privacidad</a>
+      <a href="#">Términos y Condiciones</a>
     </div>
   </div>
 </footer>
 
-<!-- ══════════════════════════════════════════
-     SCROLL ANIMATION SCRIPT
-══════════════════════════════════════════ -->
 <script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-        observer.unobserve(entry.target);
+  // Tab switching
+  function setTab(btn, id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    ['mas-usados','salud','entretenimiento','antojo','familia','bienestar'].forEach(s => {
+      const el = document.getElementById(s);
+      if (el) el.style.display = s === id ? 'block' : 'none';
+    });
+  }
+
+  // Scroll fade-in
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 60);
+        io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.fi').forEach(el => io.observe(el));
 
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  // Animate stat cards on hero load immediately
+  // Immediately show hero
   window.addEventListener('load', () => {
-    document.querySelectorAll('.hero .fade-in').forEach((el, i) => {
-      setTimeout(() => el.classList.add('visible'), 200 + i * 100);
-    });
+    document.querySelectorAll('.hero .fi, .hero').forEach(el => el.classList.add('in'));
   });
 </script>
-
 </body>
 </html>
