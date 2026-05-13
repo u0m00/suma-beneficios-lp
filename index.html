@@ -21,19 +21,10 @@
     .nav-account{display:flex;align-items:center;gap:6px;color:#fff;font-size:.82rem;line-height:1.2;}
     .nav-account strong{font-size:.92rem;display:block;}
     .spark{display:inline-block;vertical-align:middle;}
-
-    /* HERO — simple, no image */
-    .hero{background:linear-gradient(120deg,#f5edf8 0%,#fce0ef 50%,#ffdde8 100%);padding:52px 48px 44px;text-align:center;}
-    .hero-logo-row{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:20px;}
-    .h-wm{color:#0053e2;font-weight:900;font-size:1rem;}
-    .h-ben{color:#0053e2;font-weight:400;font-style:italic;font-size:1rem;}
-    .hero-title{font-size:2.6rem;font-weight:900;color:#2E2F32;line-height:1.12;margin-bottom:14px;}
-    .hero-title span{color:#F81C80;}
-    .hero-sub{font-size:1rem;color:#555;line-height:1.55;margin:0 auto 28px;max-width:600px;}
     .btn-pink{background:#F81C80;color:#fff;border:none;border-radius:999px;padding:14px 36px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:background .18s,transform .15s,box-shadow .18s;}
     .btn-pink:hover{background:#d91570;transform:translateY(-2px);box-shadow:0 8px 24px rgba(248,28,128,.4);}
 
-    /* PINK BAND */
+    /* TICKER */
     .pink-band{background:#F81C80;padding:20px 48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     .pink-band-title{color:#fff;font-weight:700;font-size:.95rem;}
     .pink-pill{background:#fff;border-radius:999px;padding:8px 16px;display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:#2E2F32;}
@@ -124,8 +115,6 @@
     .fi.in{opacity:1;transform:none;}
 
     @media(max-width:960px){
-      .hero{padding:36px 24px;}
-      .hero-title{font-size:1.9rem;}
       .ben4-grid{grid-template-columns:1fr 1fr;}
       .steps-grid{grid-template-columns:1fr;}
       .cat-grid{grid-template-columns:1fr 1fr;}
@@ -170,27 +159,6 @@
     <div><div style="font-size:.68rem;opacity:.8;">Iniciar sesión</div><strong>Cuenta</strong></div>
   </div>
 </nav>
-
-<!-- ════ HERO (sin imagen) ════ -->
-<section class="hero fi">
-  <div class="hero-logo-row">
-    <span class="h-wm">Walmart</span>
-    <svg class="spark" width="14" height="14" viewBox="0 0 60 60" fill="none">
-      <ellipse cx="30" cy="7"  rx="5.5" ry="5.5" fill="#FFC220"/>
-      <ellipse cx="30" cy="53" rx="5.5" ry="5.5" fill="#FFC220"/>
-      <ellipse cx="7"  cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
-      <ellipse cx="53" cy="30" rx="5.5" ry="5.5" fill="#FFC220"/>
-      <ellipse cx="13" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
-      <ellipse cx="47" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
-      <ellipse cx="47" cy="13" rx="5.5" ry="5.5" fill="#FFC220"/>
-      <ellipse cx="13" cy="47" rx="5.5" ry="5.5" fill="#FFC220"/>
-    </svg>
-    <span class="h-ben">Beneficios</span>
-  </div>
-  <h1 class="hero-title">Compra, ahorra y<br/><span>gana beneficios reales</span></h1>
-  <p class="hero-sub">Da tu número en caja cada que compres en Walmart y accede a cientos de descuentos exclusivos en restaurantes, entretenimiento, salud, viajes y más — <strong>completamente gratis.</strong></p>
-  <a href="https://identity.walmart.com/account/login?client_id=e95ad554-d0bc-4eaa-b333-fa456b7b8c50&redirect_uri=https://www.sumabeneficios.com.mx/sso&scope=openid+email+offline_access&tenant_id=hvgqan&state=loginbutton=loginclick?theme=walmart" class="btn-pink">Regístrate gratis</a>
-</section>
 
 <!-- ════ PINK BAND ════ -->
 <div class="pink-band fi">
